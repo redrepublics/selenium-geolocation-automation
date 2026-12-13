@@ -1,100 +1,84 @@
 # Selenium Geolocation Automation
 
-Учебный проект по автоматизации UI- и API-тестирования функциональности геолокации с использованием Python, Selenium WebDriver, Pytest и Requests.
+Проект автоматизированного UI- и API-тестирования функциональности геолокации на Python с использованием Selenium WebDriver, Pytest и Requests.
 
-## 🛠 Tech Stack
+Основная задача проекта — проверить получение координат через браузер и API, сопоставить результаты и продемонстрировать подходы к организации автоматизированного тестирования.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white" alt="Selenium"/>
-  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest"/>
-  <img src="https://img.shields.io/badge/Requests-2CA5E0?style=for-the-badge&logo=python&logoColor=white" alt="Requests"/>
-  <img src="https://img.shields.io/badge/Allure-FF6A00?style=for-the-badge&logo=allure&logoColor=white" alt="Allure"/>
-  <img src="https://img.shields.io/badge/Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome"/>
-  <img src="https://img.shields.io/badge/Page_Object_Model-6A5ACD?style=for-the-badge" alt="Page Object Model"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
-</p>
+---
 
-## 📌 О проекте
+## Технологический стек
 
-Проект предназначен для практики автоматизации тестирования веб-приложений, изучения Selenium WebDriver, Pytest и API-тестирования.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white)
+![Requests](https://img.shields.io/badge/Requests-2C5BB4?logo=python&logoColor=white)
+![Allure](https://img.shields.io/badge/Allure-FF6A00?logo=allure&logoColor=white)
+![Chrome](https://img.shields.io/badge/Chrome-4285F4?logo=googlechrome&logoColor=white)
 
-В рамках проекта проверяется работа функциональности геолокации двумя способами:
+---
 
-- **UI-тестирование** — получение координат через браузер с использованием Selenium WebDriver.
-- **API-тестирование** — получение информации о местоположении по IP-адресу с помощью сервиса ipwho.is.
+## Возможности проекта
 
-Также реализовано сравнение координат, полученных из UI и API.
+В проекте реализованы следующие направления тестирования:
 
-**Тестируемая страница:** https://uitestingplayground.com/geolocation
+| Направление | Возможности |
+|---|---|
+| **UI Automation** | Получение координат через браузер, взаимодействие с элементами страницы, ожидание результатов |
+| **API Testing** | GET-запросы, обработка JSON, проверка HTTP-статусов |
+| **UI / API Comparison** | Сравнение координат, полученных через браузер и API |
+| **Pytest** | Фикстуры, пользовательские маркеры, управление пропуском и ожидаемым падением тестов |
+| **Allure Reporting** | Feature, Story, Title, Steps, формирование отчётов |
 
-**API:** https://ipwho.is/
-
-## 🏗 Архитектура проекта
-
-В проекте используется подход Page Object Model (POM) для разделения логики взаимодействия с браузером, локаторов и тестовых сценариев.
-
-Основные компоненты:
-
-- **BasePage.py** — базовый класс для работы с браузером и веб-элементами.
-- **BaseWaits.py** — методы явных ожиданий Selenium.
-- **PageLocators.py** — хранение локаторов веб-элементов.
-- **DataPage.py** — хранение тестовых данных и ожидаемых результатов.
-- **conftest.py** — фикстуры Pytest для подготовки тестового окружения.
-- **TestGeolocation.py** — UI- и API-тесты функциональности геолокации.
-- **pytest.ini** — конфигурация Pytest и регистрация пользовательских маркеров.
-- **requirements.txt** — список зависимостей проекта.
-
-## 🚀 Реализованные возможности
-
-**UI Automation:**
+### UI Automation
 
 - Запуск и управление браузером Chrome через Selenium WebDriver.
-- Настройка разрешений браузера на использование геолокации.
-- Управление разрешениями через Chrome DevTools Protocol (CDP).
-- Эмуляция тестовых координат местоположения.
-- Поиск элементов страницы с помощью CSS-локаторов.
-- Взаимодействие с элементами веб-страницы.
+- Настройка разрешений браузера для работы с геолокацией.
+- Управление параметрами геолокации через Chrome DevTools Protocol (CDP).
+- Эмуляция тестовых координат.
+- Поиск и взаимодействие с элементами веб-страницы.
 - Использование явных ожиданий Selenium.
-- Проверка отображения полученных координат.
+- Проверка отображаемых координат.
 
-**API Testing:**
+### API Testing
 
-- Отправка GET-запросов с помощью библиотеки Requests.
+- Отправка GET-запросов с помощью Requests.
 - Получение и обработка JSON-ответов.
 - Проверка HTTP-статуса ответа.
-- Проверка успешности API-запроса.
-- Проверка данных о стране и городе.
-- Проверка типов значений широты и долготы.
+- Извлечение широты и долготы.
 - Сравнение координат, полученных через UI и API.
+- Проверка негативных сценариев API.
 
-**Pytest:**
+### Pytest
 
 - Использование фикстур для подготовки тестового окружения.
-- Группировка тестов с помощью маркеров.
-- Использование маркеров `regression`, `smoke` и `e2e`.
+- Группировка тестов с помощью маркеров `regression` и `smoke`.
 - Хранение общих данных тестового запуска через `request.config`.
+- Передача координат между UI- и API-тестами.
+- Применение `skip` для временного отключения тестового сценария.
+- Применение `xfail` для тестов с ожидаемым падением.
+- Использование `strict=True` для контроля неожиданного успешного прохождения XFAIL-теста.
 
-**Allure Reporting:**
+### Allure Reporting
 
 - Добавление Feature и Story.
 - Настройка названий тестов через Title.
-- Разделение тестов на отдельные Allure Steps.
-- Формирование подробных отчётов о прохождении тестов.
+- Разделение тестов на отдельные Steps.
+- Формирование подробных отчётов о выполнении тестов.
 
-## 📂 Структура проекта
+---
+
+## Структура проекта
 
 ```text
 selenium-geolocation-automation/
 │
 ├── test_geo_ui_form/
-│   └── TestGeolocation.py
-│
-├── conftest.py
-├── BasePage.py
-├── BaseWaits.py
-├── PageLocators.py
-├── DataPage.py
+│   ├── test_Geolocation.py
+│   ├── PageLocators.py
+│   ├── DataPage.py
+│   ├── BasePage.py
+│   ├── BaseWaits.py
+│   └── conftest.py
 │
 ├── pytest.ini
 ├── requirements.txt
@@ -102,7 +86,133 @@ selenium-geolocation-automation/
 └── README.md
 ```
 
-## ⚙️ Установка и запуск
+| Компонент | Назначение |
+|---|---|
+| `test_geo_ui_form/` | Тестовые сценарии и вспомогательные модули |
+| `test_Geolocation.py` | UI- и API-тесты геолокации |
+| `PageLocators.py` | Хранение локаторов веб-элементов |
+| `DataPage.py` | Тестовые данные и ожидаемые результаты |
+| `BasePage.py` | Базовая функциональность взаимодействия со страницей |
+| `BaseWaits.py` | Методы явных ожиданий Selenium |
+| `conftest.py` | Фикстуры и общая конфигурация Pytest |
+| `pytest.ini` | Конфигурация Pytest и регистрация маркеров |
+| `requirements.txt` | Зависимости проекта |
+
+---
+
+## Тестовые сценарии
+
+В проекте реализованы UI- и API-проверки, а также негативные сценарии.
+
+| Тест | Назначение |
+|---|---|
+| `test_geolocation_page_is_opened` | Получение координат через UI и проверка ожидаемого результата |
+| `test_ip_geolocation` | Получение координат через API и сравнение с результатом UI |
+| `test_fail_api` | Негативная проверка API, временно отключённая через `skip` |
+| `test_fail_api2` | Негативная проверка API с использованием `xfail` |
+
+### 1. UI-тестирование
+
+Тест `test_geolocation_page_is_opened` проверяет получение координат через интерфейс веб-приложения.
+
+Последовательность выполнения:
+
+1. Поиск кнопки получения координат.
+2. Нажатие на кнопку.
+3. Ожидание изменения текста результата.
+4. Получение координат со страницы.
+5. Сохранение результата для последующего API-теста.
+6. Сравнение фактических координат с ожидаемыми тестовыми данными.
+
+### 2. API-тестирование
+
+Тест `test_ip_geolocation` выполняет запрос к API-сервису определения местоположения по IP-адресу.
+
+Последовательность выполнения:
+
+1. Отправка GET-запроса.
+2. Проверка HTTP-статуса `200`.
+3. Получение JSON-ответа.
+4. Извлечение широты и долготы.
+5. Получение координат, сохранённых UI-тестом.
+6. Сравнение результатов UI и API.
+
+В текущей реализации проверяется, что координаты, полученные через браузер и API, различаются.
+
+Это связано с тем, что браузерная геолокация и определение местоположения по IP используют разные механизмы.
+
+### 3. Негативное API-тестирование
+
+Для управления негативными сценариями используются механизмы Pytest `skip` и `xfail`.
+
+**Пропуск теста — skip**
+
+Тест `test_fail_api` временно исключён из выполнения:
+
+```python
+@pytest.mark.skip(reason="Временно отключён: проверка API")
+@pytest.mark.regression
+def test_fail_api(self, api_url, request):
+    response = requests.get(api_url)
+    result_status = response.status_code
+    assert result_status != 200
+```
+
+Pytest отмечает данный сценарий статусом `SKIPPED`.
+
+**Ожидаемое падение — xfail**
+
+Тест `test_fail_api2` помечен как ожидаемо падающий:
+
+```python
+@pytest.mark.xfail(
+    reason="API возвращает HTTP 200 вместо ожидаемого негативного ответа",
+    strict=True
+)
+@pytest.mark.regression
+def test_fail_api2(self, api_url, request):
+    response = requests.get(api_url)
+    result_status = response.status_code
+    assert result_status != 201
+```
+
+Параметр `strict=True` позволяет контролировать неожиданный успешный результат: если XFAIL-тест проходит, Pytest отмечает его как `XPASS` и завершает выполнение с ошибкой.
+
+---
+
+## Передача данных между тестами
+
+Для передачи координат из UI-теста в API-тест используется объект конфигурации Pytest `request.config`.
+
+Инициализация хранилища:
+
+```python
+@pytest.fixture(scope='class')
+def coordinates_storage(request):
+    request.config.ui_coordinates = None
+```
+
+Сохранение координат в UI-тесте:
+
+```python
+request.config.ui_coordinates = find_result
+```
+
+Получение координат в API-тесте:
+
+```python
+ui_coordinates = getattr(request.config, 'ui_coordinates', None)
+```
+
+После получения данных выполняется проверка наличия координат и сравнение результатов.
+
+Таким образом, UI-тест передаёт полученные данные API-тесту в рамках одного тестового запуска.
+
+**Особенность реализации:** `test_ip_geolocation` зависит от предварительного выполнения UI-теста, поскольку именно UI-сценарий сохраняет координаты. При отдельном запуске API-теста без предварительного UI-теста координаты отсутствуют, и проверка завершится ошибкой.
+
+---
+
+## Установка и запуск
 
 ### 1. Клонирование репозитория
 
@@ -118,19 +228,29 @@ cd selenium-geolocation-automation
 python -m venv .venv
 ```
 
-Активация в Windows:
+### 3. Активация виртуального окружения
+
+**Windows PowerShell**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Установка зависимостей
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Установка зависимостей
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Запуск тестов
+---
+
+## Запуск тестов
 
 Запуск всех тестов:
 
@@ -150,47 +270,93 @@ pytest -m regression -v
 pytest -m smoke -v
 ```
 
-Запуск E2E-тестов:
+Запуск тестового файла:
 
 ```bash
-pytest -m e2e -v
+pytest test_geo_ui_form/test_Geolocation.py -v
 ```
 
-## 📊 Allure Report
-
-Для формирования отчёта необходимо запустить тесты с указанием директории результатов:
+Запуск UI-теста:
 
 ```bash
-pytest --alluredir=allure-results
+pytest test_geo_ui_form/test_Geolocation.py::TestGeolocation::test_geolocation_page_is_opened -v
 ```
 
-Просмотр отчёта:
+Запуск API-теста сравнения координат:
+
+```bash
+pytest test_geo_ui_form/test_Geolocation.py::TestGeolocation::test_ip_geolocation -v
+```
+
+Запуск негативного API-теста:
+
+```bash
+pytest test_geo_ui_form/test_Geolocation.py::TestGeolocation::test_fail_api -v
+```
+
+Запуск теста с ожидаемым падением:
+
+```bash
+pytest test_geo_ui_form/test_Geolocation.py::TestGeolocation::test_fail_api2 -v
+```
+
+Для корректного выполнения `test_ip_geolocation` необходимо предварительное выполнение UI-теста, сохраняющего координаты.
+
+---
+
+## Allure-отчёты
+
+Запуск тестов с сохранением результатов и очисткой предыдущих данных:
+
+```bash
+pytest test_geo_ui_form/test_Geolocation.py --alluredir=allure-results --clean-alluredir
+```
+
+Формирование и открытие отчёта:
 
 ```bash
 allure serve allure-results
 ```
 
+### Запуск через PyCharm
+
+Для формирования Allure-отчёта при запуске тестов через PyCharm необходимо добавить параметры в:
+
+`Run → Edit Configurations → Additional Arguments`
+
+```text
+--alluredir=allure-results --clean-alluredir
+```
+
 Allure позволяет просматривать результаты выполнения тестов, последовательность шагов и подробности ошибок.
 
-## 🌍 Особенности тестирования геолокации
+---
+
+## Особенности тестирования геолокации
 
 В проекте используются два независимых механизма определения местоположения.
 
-**Browser Geolocation:**
+### Browser Geolocation
 
-Selenium управляет разрешениями браузера и задаёт тестовые координаты через Chrome DevTools Protocol. Это позволяет проверять функциональность страницы с заранее известными значениями.
+Selenium управляет браузером, а Chrome DevTools Protocol позволяет работать с разрешениями и параметрами геолокации.
 
-**IP Geolocation:**
+Это даёт возможность проверять поведение веб-приложения с заданными координатами.
 
-Сервис ipwho.is определяет приблизительное местоположение пользователя на основании публичного IP-адреса.
+### IP Geolocation
 
-**Сравнение результатов:**
+Сервис [ipwho.is](https://ipwho.is/) определяет приблизительное местоположение пользователя на основании публичного IP-адреса.
 
-Координаты UI и API могут отличаться, поскольку получаются разными способами. В проекте предусмотрена проверка этого различия.
+### Сравнение результатов
 
-## 🎯 Цель проекта
+Координаты UI и API могут отличаться, поскольку получаются разными способами.
 
-Закрепление практических навыков автоматизации тестирования на Python:
+В проекте реализовано получение координат обоими способами и проверка различия результатов.
+
+---
+
+## Цель проекта
+
+Продемонстрировать практические навыки автоматизации тестирования на Python:
 
 - UI Automation с Selenium WebDriver.
 - API Testing с Requests.
@@ -198,9 +364,11 @@ Selenium управляет разрешениями браузера и зад�
 - Page Object Model.
 - Явные ожидания Selenium.
 - Chrome DevTools Protocol.
+- Передача данных между тестами.
+- Маркеры Pytest, `skip` и `xfail`.
 - Allure Reporting.
-- Git и ведение документации проекта.
+- Организация и документирование автоматизированных тестов.
 
 ---
 
-**Статус:** учебный проект находится в разработке и будет дополняться новыми сценариями UI- и API-тестирования.
+**UI Automation · API Testing · Geolocation · Python · Selenium · Pytest**
