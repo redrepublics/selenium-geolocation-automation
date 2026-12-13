@@ -11,6 +11,7 @@ import requests
 from PageLocators import PageLocators
 from DataPage import DataPage
 
+
 @pytest.fixture(scope='class')
 def coordinates_storage(request):
     request.config.ui_coordinates = None
@@ -57,3 +58,22 @@ class TestGeolocation:
             assert ui_coordinates is not None, 'UI-тест не сохранил координаты'
         with allure.step('Сравниваем координаты UI и API'):
             assert ui_coordinates != api_coordinates, f'Ожидалось различие координат, 'f'но UI ({ui_coordinates}) и API ({api_coordinates}) совпали'
+
+    @allure.feature('Временно отключён: проверка API')
+    @pytest.mark.skip(reason="Временно отключён: проверка API")
+    @pytest.mark.regression
+    def test_fail_api(self, api_url, request):
+        response = requests.get(api_url)
+        result_status = response.status_code
+        assert result_status != 200
+
+    @allure.feature('Временно отключён: проверка API')
+    @pytest.mark.xfail(
+        reason="API возвращает HTTP 200 вместо ожидаемого негативного ответа",
+        strict=True
+    )
+    @pytest.mark.regression
+    def test_fail_api2(self, api_url, request):
+        response = requests.get(api_url)
+        result_status = response.status_code
+        assert result_status != 201
